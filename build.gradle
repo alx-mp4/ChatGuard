@@ -35,10 +35,7 @@ tasks.withType(JavaCompile).configureEach {
     }
 }
 
-apply from: 'gradle/guide.gradle'
-
 test {
-    inputs.files(fileTree('docs') { include '*.html', 'configuration.md', 'guide-index.js' })
     systemProperty 'java.awt.headless', 'true'
 }
 

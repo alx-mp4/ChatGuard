@@ -8,10 +8,8 @@ Use JDK 8 and run the Gradle wrapper from the repository root. The [build](../bu
 | --- | --- | --- |
 | Run the JUnit suite | `.\gradlew.bat test` | `./gradlew test` |
 | Build and run all tests | `.\gradlew.bat clean build` | `./gradlew clean build` |
-| Refresh guide search and reference pages | `.\gradlew.bat indexGuide` | `./gradlew indexGuide` |
-| Export the single-file guide | `.\gradlew.bat guideHtml` | `./gradlew guideHtml` |
 
-After editing the feature pages or `docs/configuration.md`, run `indexGuide`. Include the refreshed `docs/guide-index.js` and `docs/reference.html` in your commit. The portable copy in `build/docs/` is a release attachment.
+When player or staff behavior changes, update the [server guide](https://alx-mp4.github.io/ChatGuard/) in the [website repository](https://github.com/alx-mp4/alx-mp4.github.io/tree/master/ChatGuard). Keep the guide aligned with the latest published release.
 
 For changes to Bukkit events, commands or inventories, test on a local CraftBukkit 1060 server for Minecraft Beta 1.7.3. Stop the server, copy the JAR from `build/libs/` into `plugins/` and start the server. Check `/cg about` for the expected version.
 
