@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Set up chat moderation for Minecraft Beta 1.7.3 on CraftBukkit 1060. Follow the guide in order or start with the feature you need.">
+  <title>Server guide · ChatGuard</title>
+  <link rel="icon" href="../assets/ChatGuard-Icon.png">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide-index.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="../assets/ChatGuard-Icon.png" alt="">ChatGuard
+        <img class="version" src="../assets/ChatGuard-Version.svg" alt="Current version" width="104" height="52">
+      </a>
+      <a class="directory-link" href="index.html">All features</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="lead home">
+      <h1>Server guide</h1>
+      <p>Chat moderation for Minecraft Beta 1.7.3 on CraftBukkit 1060.</p>
+      <p class="changes"><strong>Major changes in 7.0.0</strong> Catch disguised words with <a href="smart-matching.html">smart matching</a>, let <a href="strikes.html#strike-decay">strikes expire</a> and verify repeated messages with a <a href="maps.html">map CAPTCHA</a>.</p>
+      <a class="start" href="setup.html">Start with installation →</a>
+    </div>
+    <div class="directory">
+      <section>
+        <h2><span aria-hidden="true">01</span>Start here</h2>
+        <a href="setup.html">Installation<span>Install the plugin and verify it loads</span></a>
+        <a href="how-it-works.html">How it works<span>Follow the order of checks</span></a>
+        <a href="settings.html">Server settings<span>Files, sounds and updates</span></a>
+      </section>
+      <section>
+        <h2><span aria-hidden="true">02</span>Filters</h2>
+        <a href="chat.html">Chat filter<span>Block a word and test it</span></a>
+        <a href="smart-matching.html">Smart matching<span>Catch disguised words</span></a>
+        <a href="regex.html">Regex and exceptions<span>Match a pattern precisely</span></a>
+        <a href="signs.html">Signs<span>Check text across lines</span></a>
+        <a href="usernames.html">Usernames<span>Screen players at login</span></a>
+      </section>
+      <section>
+        <h2><span aria-hidden="true">03</span>Moderation</h2>
+        <a href="cooldowns.html">Cooldowns<span>Control chat and command rates</span></a>
+        <a href="caps.html">Capital letters<span>Limit shouting</span></a>
+        <a href="strikes.html">Strikes and decay<span>Manage repeat violations</span></a>
+        <a href="mutes.html">Automatic mutes<span>Set timed penalties</span></a>
+      </section>
+      <section>
+        <h2><span aria-hidden="true">04</span>Verification</h2>
+        <a href="verification.html">Repeated messages<span>Trigger a challenge</span></a>
+        <a href="maps.html">Map and text prompts<span>Deliver the code</span></a>
+        <a href="answers.html">Answering a CAPTCHA<span>Handle retries and reconnects</span></a>
+      </section>
+      <section>
+        <h2><span aria-hidden="true">05</span>Staff tools</h2>
+        <a href="staff.html">Commands and permissions<span>Set up moderator access</span></a>
+        <a href="history.html">History and logs<span>Review past incidents</span></a>
+        <a href="messages.html">Messages and languages<span>Customize player messages</span></a>
+      </section>
+      <section>
+        <h2><span aria-hidden="true">06</span>Discord</h2>
+        <a href="discord.html">Staff alerts<span>Route events to Discord</span></a>
+        <a href="privacy.html">Privacy and timestamps<span>Choose what staff see</span></a>
+        <a href="delivery.html">Webhook delivery<span>Diagnose failed alerts</span></a>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <nav aria-label="Guide order">
+      <a href="../README.md"><span>Project</span>README</a>
+      <a rel="next" href="setup.html"><span>Next →</span>Installation</a>
+    </nav>
+  </footer>
+</body>
+</html>

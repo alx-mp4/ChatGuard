@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Identify why an alert failed and when to re-enable delivery. ChatGuard keeps moderating while Discord is unavailable.">
+  <title>Webhook delivery · ChatGuard</title>
+  <link rel="icon" href="../assets/ChatGuard-Icon.png">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide-index.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="../assets/ChatGuard-Icon.png" alt="">ChatGuard
+        <img class="version" src="../assets/ChatGuard-Version.svg" alt="Current version" width="104" height="52">
+      </a>
+      <a class="directory-link" href="index.html">All features</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="lead">
+      <h1>Webhook delivery</h1>
+      <p>Identify why an alert failed and when to re-enable delivery. ChatGuard keeps moderating while Discord is unavailable.</p>
+    </div>
+
+    <article id="webhook-delivery">
+      <div>
+        <h2>Restore Discord delivery</h2>
+        <p>A missing or invalid webhook URL, or an HTTP 401, 403, 404 or 410 response, stops delivery for all four events. ChatGuard turns the switches off in <code>discord.yml</code> when it can safely save the change.</p>
+        <p>ChatGuard warns the console once and privately notifies online staff. If staff are offline, the notice survives a reload until staff join or delivery is re-enabled with a valid webhook. Other moderation continues.</p>
+        <ol>
+          <li>Correct <code>webhook-url</code> and check access to the channel.</li>
+          <li>Enable the events you want and run <code>/cg reload</code>.</li>
+        </ol>
+      </div>
+      <div>
+        <h3>What happens next</h3>
+        <table class="cases" aria-label="Delivery outcomes by failure type">
+          <thead><tr><th scope="col">Cause</th> <th scope="col">Retry</th> <th scope="col">Event switches</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Invalid URL or HTTP 404</th> <td class="no">No</td> <td class="flag">Turn off</td></tr>
+            <tr><th scope="row">HTTP 429 or 503</th> <td>Within limits</td> <td>Stay on</td></tr>
+            <tr><th scope="row">Connection timeout</th> <td class="no">No</td> <td>Stay on</td></tr>
+          </tbody>
+        </table>
+        <p>HTTP 429, 500, 502, 503 and 504 can be retried in the background. Temporary outages and rate limits leave your switches on. ChatGuard skips retries for connection failures and timeouts.</p>
+        <pre><code>retry:
+  max-retries: 2
+  max-delay-ms: 5000</code></pre>
+        <p>A requested delay above the limit stops retries for that alert. Check the server log for delivery failures.</p>
+        <a href="reference.html#ref-appearance-and-delivery">Retry limits and custom avatars →</a>
+      </div>
+    </article>
+  </main>
+  <footer class="wrap">
+    <nav aria-label="Guide order">
+      <a rel="prev" href="privacy.html"><span>← Previous</span>Privacy and timestamps</a>
+      <a href="index.html"><span>Back to ↑</span>All features</a>
+    </nav>
+  </footer>
+</body>
+</html>

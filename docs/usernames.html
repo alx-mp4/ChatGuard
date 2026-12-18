@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Decide whether to reject one exact name or a whole family of names before a player joins.">
+  <title>Usernames · ChatGuard</title>
+  <link rel="icon" href="../assets/ChatGuard-Icon.png">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide-index.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="../assets/ChatGuard-Icon.png" alt="">ChatGuard
+        <img class="version" src="../assets/ChatGuard-Version.svg" alt="Current version" width="104" height="52">
+      </a>
+      <a class="directory-link" href="index.html">All features</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="lead">
+      <h1>Usernames</h1>
+      <p>Decide whether to reject one exact name or a whole family of names before a player joins.</p>
+    </div>
+
+    <article id="usernames">
+      <div>
+        <h2>Test the scope of a name rule</h2>
+        <p>With <code>filter.enabled.name</code> on, ChatGuard checks names at login, including operators and players with bypass. Rejected logins leave the strike tier unchanged.</p>
+        <p>Use the plain term <code>alex</code> to match just that name with smart matching off. Use the regex <code>^alex[0-9]*$</code> to also catch numbered variants. Anchors restrict the pattern to the entire name.</p>
+        <p>Rules are shared across names, chat and signs. Try <code>/cg test Alex</code> privately and remove the sample rule before Alex reconnects. Run <code>/cg reload</code> after each change.</p>
+        <a href="discord.html#name-alerts">See a rejected login in Discord →</a>
+      </div>
+      <figure>
+        <img src="../assets/walkthrough/name.png" alt="Login fails with “Name contains bad words.”" width="1856" height="632" loading="lazy">
+        <table class="cases" aria-label="Which names each rule rejects">
+          <thead><tr><th scope="col">Player name</th> <th scope="col">Term</th> <th scope="col">Regex</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>Alex</code></th> <td class="yes">Yes</td> <td class="yes">Yes</td></tr>
+            <tr><th scope="row"><code>aLeX42</code></th> <td class="no">No</td> <td class="yes">Yes</td></tr>
+            <tr><th scope="row"><code>AlexBuilder</code></th> <td class="no">No</td> <td class="no">No</td></tr>
+            <tr><th scope="row"><code>RealAlex</code></th> <td class="no">No</td> <td class="no">No</td></tr>
+          </tbody>
+        </table>
+        <figcaption>A broader pattern can reject legitimate players. Test a name you expect to allow alongside one you expect to reject.</figcaption>
+      </figure>
+    </article>
+  </main>
+  <footer class="wrap">
+    <nav aria-label="Guide order">
+      <a rel="prev" href="signs.html"><span>← Previous</span>Signs</a>
+      <a rel="next" href="cooldowns.html"><span>Next →</span>Cooldowns</a>
+    </nav>
+  </footer>
+</body>
+</html>

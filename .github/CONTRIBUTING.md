@@ -1,36 +1,36 @@
-# Contributing
-ChatGuard has a devlog which you can visit [here](https://github.com/users/AleksandarHaralanov/projects/1).
+# Contributing to ChatGuard
 
-## Workflow Guidelines
-- **External contributors** should fork the repository and open pull requests to `master` with their changes.
-- **Write-access users** can commit directly to `master`, but they should follow the PR-based workflow if they are unsure about their changes.
+## Build and test
 
-Once reviewed and approved, changes will be **squash merged** into `master` to maintain a clean history.
+Use JDK 8 and run the Gradle wrapper from the repository root. The [build](../build.gradle) uses the CraftBukkit 1060 and Essentials JARs in [libs](../libs).
 
-> [!WARNING]
-> **Pull requests that do not follow these instructions will be rejected.**<br/>
-> You will receive a comment explaining what was incorrect, so you can make the necessary changes and resubmit.
+| Task | Windows PowerShell | Linux or macOS |
+| --- | --- | --- |
+| Run the JUnit suite | `.\gradlew.bat test` | `./gradlew test` |
+| Build and run all tests | `.\gradlew.bat clean build` | `./gradlew clean build` |
+| Refresh guide search and reference pages | `.\gradlew.bat indexGuide` | `./gradlew indexGuide` |
+| Export the single-file guide | `.\gradlew.bat guideHtml` | `./gradlew guideHtml` |
 
-> [!TIP]
-> **Optional credits to contributors.**<br/>
-> You can add your name [here](https://github.com/AleksandarHaralanov/ChatGuard/blob/master/src/main/java/io/github/aleksandarharalanov/chatguard/command/subcommand/AboutCommand.java#L22-L25) to be credited in the plugin's about command for your contribution.
+After editing the feature pages or `docs/configuration.md`, run `indexGuide`. Include the refreshed `docs/guide-index.js` and `docs/reference.html` in your commit. The portable copy in `build/docs/` is a release attachment.
 
-## Coding Conventions
-This is an open-source project. Keep in mind the people who will read and work with your code—make it clean and easy to understand.
+For changes to Bukkit events, commands or inventories, test on a local CraftBukkit 1060 server for Minecraft Beta 1.7.3. Stop the server, copy the JAR from `build/libs/` into `plugins/` and start the server. Check `/cg about` for the expected version.
 
-When reading the code, you'll quickly get the hang of it. Focus on optimizing for readability:
+The default blacklist is empty. To check filtering, add `spam` to `filter.rules.blacklist.terms` in `plugins/ChatGuard/config/config.yml`. Run `/cg reload` and `/cg test spam` as staff. Then send `spam` from a non-operator account without `chatguard.bypass` and confirm the message is blocked.
 
-- Do not leave zombie code behind.
-- Clean and concise comments are encouraged if they improve understanding.
-- Use an indentation of **four spaces** whenever possible; **two spaces are also acceptable** if preferred.
-- Follow object-oriented principles such as SOLID to improve code maintainability.
-- Prefer Java Streams and functional programming when applicable, as they improve code readability and performance.
-- Use proper Java keywords and modifiers to ensure encapsulation and best practices:
-- Always include spaces:
-  - After list items and method parameters (e.g., `[1, 2, 3]`, not `[1,2,3]`).
-  - Around operators (e.g., `x += 1`, not `x+=1`).
-  - Around hash arrows, curly braces, etc.
-- If possible, please avoid algorithms with bad space and time complexity.
-  - Learn more about Big O notation [here](https://en.wikipedia.org/wiki/Big_O_notation).
+## Code conventions
 
-Following these conventions will help maintain high-quality code and make contributions easier for everyone.  
+- Keep the root package `io.github.alx.chatguard`. Group related behavior by responsibility and keep mutable player state scoped to the plugin lifecycle.
+- Use four spaces, descriptive names and explicit imports. Document version-specific behavior where the reason is easy to miss.
+- Keep Bukkit world, inventory and player operations on the server thread. Pass copies of the required data to background workers.
+- Validate settings and compile patterns on load. Avoid repeated parsing and file access in chat and command handlers.
+- Add a [regression test](../src/test/java/io/github/alx/chatguard) for each bug fix. Keep the [configuration files and plugin metadata](../src/main/resources) in sync with the [README](../README.md).
+
+## Submit a change
+
+Fork the repository and open a pull request against `master`. Contributors with write access may commit directly. Maintainers merge each approved pull request as a single commit.
+
+Describe the behavior change, any new settings or permissions, and how you tested it. Leave webhook URLs, player data and server logs out of commits and screenshots.
+
+For optional credit in `/cg about`, add your name alongside `moderator_man` under `about.contributors` in [messages.yml](../src/main/resources/messages.yml).
+
+ChatGuard uses the [GNU GPL v3](../LICENSE).

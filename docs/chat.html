@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Block a word in chat, test it privately, then see what a player experiences when a message matches.">
+  <title>Chat filter · ChatGuard</title>
+  <link rel="icon" href="../assets/ChatGuard-Icon.png">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide-index.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="../assets/ChatGuard-Icon.png" alt="">ChatGuard
+        <img class="version" src="../assets/ChatGuard-Version.svg" alt="Current version" width="104" height="52">
+      </a>
+      <a class="directory-link" href="index.html">All features</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="lead">
+      <h1>Chat filter</h1>
+      <p>Block a word in chat, test it privately, then see what a player experiences when a message matches.</p>
+      <nav class="sections" aria-label="On this page">
+        <a href="#first-rule"><span aria-hidden="true">01</span>Write a rule</a>
+        <a href="#how-moderation-works"><span aria-hidden="true">02</span>Test in chat</a>
+      </nav>
+    </div>
+
+    <article id="first-rule">
+      <div>
+        <h2>Block a word</h2>
+        <p>The blacklist starts empty. Add <code>spam</code> to the existing settings in <strong>config.yml</strong> to try a simple rule.</p>
+        <ol>
+          <li>Find <code>filter.rules.blacklist</code> and change <code>terms: []</code> to <code>terms: ["spam"]</code>.</li>
+          <li>Save the file. As an operator, run <code>/cg reload</code>. If validation fails, check the server log. The previous settings stay active.</li>
+          <li>Run <code>/cg test spam</code>. The private reply should say <strong>Matched term - spam</strong>.</li>
+        </ol>
+      </div>
+      <figure>
+        <img src="../assets/walkthrough/reload.png" alt="ChatGuard confirms that the configuration reloaded." width="1856" height="632" loading="lazy">
+        <figcaption>Edit the existing keys in place. ChatGuard rejects duplicate keys, including a second filter section.</figcaption>
+      </figure>
+    </article>
+
+    <article id="how-moderation-works">
+      <div>
+        <h2>Check the result in live chat</h2>
+        <p>Use <code>/cg test</code> to check a rule without creating a strike, alert or history entry. Staff can test even when the live chat filter is off. To check the player experience, use an account without operator status or <code>chatguard.bypass</code>.</p>
+        <p>With <code>spam</code> blocked, send <strong>No more spam please</strong>. ChatGuard cancels the message before broadcast. Alex gets a private warning and one strike, up to tier 5.</p>
+        <p>Turn off <code>filter.warn-player</code> to silence chat and sign warnings. Turning off <code>filter.enabled.chat</code> stops chat blacklist checks entirely. The caps check and chat timer have separate switches.</p>
+        <a href="mutes.html#automatic-mutes">See when a mute applies →</a>
+      </div>
+      <figure>
+        <img src="../assets/walkthrough/chat.png" alt="Alex receives a private cancellation message for a blocked word." width="1856" height="632" loading="lazy">
+        <table class="cases" aria-label="Effect of the spam rule on a player at tier zero">
+          <thead><tr><th scope="col">Check</th> <th scope="col">Public chat</th> <th scope="col">Tier</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>/cg test spam</code> by staff</th> <td>Private test</td> <td>0 → 0</td></tr>
+            <tr><th scope="row">Filter and warning on</th> <td class="flag">Blocked</td> <td>0 → 1</td></tr>
+            <tr><th scope="row">Warning off</th> <td class="flag">Blocked</td> <td>0 → 1</td></tr>
+            <tr><th scope="row">Chat filter off</th> <td class="pass">Allowed</td> <td>0 → 0</td></tr>
+          </tbody>
+        </table>
+        <figcaption>A silent block still counts as a violation. If automatic mutes are active, a successful mute can still be announced.</figcaption>
+      </figure>
+    </article>
+  </main>
+  <footer class="wrap">
+    <nav aria-label="Guide order">
+      <a rel="prev" href="settings.html"><span>← Previous</span>Server settings</a>
+      <a rel="next" href="smart-matching.html"><span>Next →</span>Smart matching</a>
+    </nav>
+  </footer>
+</body>
+</html>

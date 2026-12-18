@@ -1,4 +1,12 @@
+# Send embeds only to a private staff channel that regular players cannot access.
+# Alerts may contain personal information, including IP addresses and player messages.
+# Spoilers only hide text visually. Anyone with channel access can reveal it.
+# Keep the webhook URL secret. An invalid webhook turns off all four embed types.
 webhook-url: ""
+
+retry:
+  max-retries: 2 # Set to 0 to disable retries.
+  max-delay-ms: 5000
 
 embed-log:
   type:
@@ -11,27 +19,29 @@ embed-log:
     data:
       ip-address: true
       timestamp: true
+      utc-timezone: true # Show UTC for everyone. Set to false for each viewer's local time.
+      captcha-code: false
 
 customize:
   player-avatar: "https://minotar.net/avatar/%player%.png"
   type:
     chat:
-      color: "#FF5555"
+      color: "#6C3641"
       webhook:
-        name: "ChatGuard - Chat"
-        icon: "https://raw.githubusercontent.com/AleksandarHaralanov/ChatGuard/refs/heads/master/assets/ChatGuard-Logo.png"
+        name: "ChatGuard"
+        icon: "https://raw.githubusercontent.com/alx-mp4/ChatGuard/refs/heads/master/assets/ChatGuard-Logo.png"
     sign:
-      color: "#FFAA00"
+      color: "#794A38"
       webhook:
-        name: "ChatGuard - Sign"
-        icon: "https://raw.githubusercontent.com/AleksandarHaralanov/ChatGuard/refs/heads/master/assets/ChatGuard-Logo-Gold.png"
+        name: "ChatGuard"
+        icon: "https://raw.githubusercontent.com/alx-mp4/ChatGuard/refs/heads/master/assets/ChatGuard-Logo-Gold.png"
     name:
-      color: "#FFFF55"
+      color: "#7D6337"
       webhook:
-        name: "ChatGuard - Name"
-        icon: "https://raw.githubusercontent.com/AleksandarHaralanov/ChatGuard/refs/heads/master/assets/ChatGuard-Logo-Yellow.png"
+        name: "ChatGuard"
+        icon: "https://raw.githubusercontent.com/alx-mp4/ChatGuard/refs/heads/master/assets/ChatGuard-Logo-Yellow.png"
     captcha:
-      color: "#AA00AA"
+      color: "#523F7A"
       webhook:
-        name: "ChatGuard - Captcha"
-        icon: "https://raw.githubusercontent.com/AleksandarHaralanov/ChatGuard/refs/heads/master/assets/ChatGuard-Logo-Dark-Purple.png"
+        name: "ChatGuard"
+        icon: "https://raw.githubusercontent.com/alx-mp4/ChatGuard/refs/heads/master/assets/ChatGuard-Logo-Dark-Purple.png"

@@ -1,31 +1,36 @@
-main: io.github.aleksandarharalanov.chatguard.ChatGuard
-version: 6.0.1
+main: io.github.alx.chatguard.ChatGuard
+version: 7.0.0
 name: ChatGuard
 author: Beezle
-website: github.com/AleksandarHaralanov/ChatGuard
-description: Prevents messages, usernames, and signs containing blocked terms or matching RegEx patterns, enforces mutes, stops chat and command spam, prompts captcha verification, logs actions, and applies escalating penalties.
-softdepend: [Essentials, ZCore]
+website: https://github.com/alx-mp4/ChatGuard
+description: The №1 chat moderation plugin for Beta 1.7.3 Minecraft.
+softdepend: [Essentials]
 
 commands:
   chatguard:
-    description: Main ChatGuard command.
+    description: ChatGuard help and moderation commands.
     usage: /<command>
     aliases: [cg]
 
 permissions:
   chatguard.*:
+    description: All ChatGuard permissions.
+    default: op
     children:
       chatguard.bypass: true
+      chatguard.staff: true
+  chatguard.bypass:
+    description: Skip message, command and sign checks.
+    default: op
+  chatguard.staff:
+    description: Manage strikes, test filters, view history, reload files and receive CAPTCHA and webhook alerts.
+    default: op
+    children:
       chatguard.config: true
       chatguard.captcha: true
-    description: Grants the player all ChatGuard permissions.
-    default: op
-  chatguard.bypass:
-    description: Allows the player to bypass the ChatGuard protection.
-    default: op
   chatguard.config:
-    description: Allows the player to reload and modify the ChatGuard configuration.
+    description: Manage strikes and reload files only (legacy).
     default: op
   chatguard.captcha:
-    description: Allows the player to be notified when someone triggers a captcha verification.
+    description: Receive CAPTCHA alerts only (legacy).
     default: op

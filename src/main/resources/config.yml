@@ -1,23 +1,51 @@
 miscellaneous:
+  language: default # Use messages.yml, or select a file such as languages/en-US.yml with en-US.
   audio-cues: true
+  check-updates: true
+
+history:
+  enabled: true
+  max-entries: 1000 # Across all players.
+  page-size: 5
+  include-content: true # Store triggering text in history.yml. Keep this file private.
 
 spam-prevention:
   enabled:
     chat: true
     command: true
   warn-player: true
+  # Each list runs from strike 0 through strike 5.
   cooldown-ms:
     chat: [1000, 2000, 3000, 4000, 5000, 6000]
     command: [1000, 2000, 3000, 4000, 5000, 6000]
   rules-whitelist:
-    command: []
+    command: [] # Command names without the first slash.
+
+caps-prevention:
+  enabled: false
+  minimum-letters: 6
+  uppercase-percent: 80
+  warn-player: true
 
 captcha:
   enabled: true
   threshold: 5
+  map-preview-seconds: 60 # 1-600. After this, show the same code privately and keep verification active.
   code:
-    characters: "AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz0123456789"
+    characters: "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789!@#$%&"
     length: 5
+    via:
+      map: true # Preview in an empty hotbar slot. Set to false for private chat only.
+  appearance:
+    theme: random # random, moonlight, sunrise, alpine
+    font: Monospaced # Java font family or font installed on the server.
+    font-size: 44 # Maximum, scaled down to fit.
+    code-color: "#000000"
+    lines:
+      count: 5
+      width: 1.35
+      opacity: 65 # Percent.
+      color: "#73808F"
   log-console: true
   rules-whitelist:
     terms: []
@@ -28,7 +56,16 @@ filter:
     chat: true
     sign: true
     name: true
+  smart:
+    enabled: false # Extra matching for alphabetic blacklist terms.
+    separators: true
+    repeated-letters: true
+    leetspeak: true
+    minimum-length: 3
   warn-player: true
+  strike-decay:
+    enabled: false
+    interval: 7d # One strike expires after each full interval without a new strike.
   log:
     console: true
     local-file: true

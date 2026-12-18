@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See which answers work, what survives a reconnect and when a player can safely send another message.">
+  <title>Answering a CAPTCHA · ChatGuard</title>
+  <link rel="icon" href="../assets/ChatGuard-Icon.png">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide-index.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="../assets/ChatGuard-Icon.png" alt="">ChatGuard
+        <img class="version" src="../assets/ChatGuard-Version.svg" alt="Current version" width="104" height="52">
+      </a>
+      <a class="directory-link" href="index.html">All features</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="lead">
+      <h1>Answering a CAPTCHA</h1>
+      <p>See which answers work, what survives a reconnect and when a player can safely send another message.</p>
+      <nav class="sections" aria-label="On this page">
+        <a href="#retry"><span aria-hidden="true">01</span>Retry</a>
+        <a href="#complete"><span aria-hidden="true">02</span>After verification</a>
+      </nav>
+    </div>
+
+    <article id="retry">
+      <div>
+        <h2>Match every character</h2>
+        <p>Open normal chat and send <strong>only the code</strong>. For this example the map reads <code>R4p7K</code>. Capitalization matters. A wrong answer stays private and leaves the original code valid.</p>
+        <p>An incorrect answer while the image is being prepared can produce a preparation reminder. It does not extend the preview timer.</p>
+        <p>Unsolved challenges survive reconnects, respawns and reloads. Changing the code length or alphabet affects new challenges.</p>
+      </div>
+      <figure>
+        <img src="../assets/walkthrough/retry.png" alt="An uppercase P produces the private reply “Incorrect captcha code.”" width="1856" height="632" loading="lazy">
+        <table class="cases" aria-label="Answers to the example challenge R4p7K">
+          <thead><tr><th scope="col">Entire message</th> <th scope="col">Result</th> <th scope="col">Reason</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>R4p7K</code></th> <td class="pass">Pass</td> <td>Exact match</td></tr>
+            <tr><th scope="row"><code>R4P7K</code></th> <td class="flag">Retry</td> <td>Uppercase P</td></tr>
+            <tr><th scope="row"><code>R4p7K!</code></th> <td class="flag">Retry</td> <td>Extra character</td></tr>
+            <tr><th scope="row"><code>Code R4p7K</code></th> <td class="flag">Retry</td> <td>Extra word</td></tr>
+          </tbody>
+        </table>
+        <figcaption>After a mistake, read the original prompt again. The middle character in this example is a lowercase p.</figcaption>
+      </figure>
+    </article>
+
+    <article id="complete">
+      <div>
+        <h2>Return to chat</h2>
+        <p>A correct answer clears verification and closes any active preview. The player’s items stay in place.</p>
+        <p>The canceled message stays out of chat. Solving keeps the repeat count, so sending the same message again after the cooldown can trigger another challenge.</p>
+        <p>Different qualifying text starts a new sequence. Leaving the server or a successful <code>/cg reload</code> clears the count.</p>
+        <a href="reference.html#ref-other-situations">More verification scenarios →</a>
+      </div>
+      <figure>
+        <img src="../assets/walkthrough/complete.png" alt="The private confirmation reads “Captcha verification passed.”" width="1856" height="632" loading="lazy">
+        <figcaption>This example uses <code>%marker%&amp;7Captcha verification passed.</code> in <code>captcha.passed</code> to show just the arrow and the confirmation.</figcaption>
+      </figure>
+    </article>
+  </main>
+  <footer class="wrap">
+    <nav aria-label="Guide order">
+      <a rel="prev" href="maps.html"><span>← Previous</span>Map and text prompts</a>
+      <a rel="next" href="staff.html"><span>Next →</span>Commands and permissions</a>
+    </nav>
+  </footer>
+</body>
+</html>

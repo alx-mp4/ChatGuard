@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Give moderators the tools they need, then decide separately whether the usual player checks should apply to them.">
+  <title>Commands and permissions · ChatGuard</title>
+  <link rel="icon" href="../assets/ChatGuard-Icon.png">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide-index.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="../assets/ChatGuard-Icon.png" alt="">ChatGuard
+        <img class="version" src="../assets/ChatGuard-Version.svg" alt="Current version" width="104" height="52">
+      </a>
+      <a class="directory-link" href="index.html">All features</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="lead">
+      <h1>Commands and permissions</h1>
+      <p>Give moderators the tools they need, then decide separately whether the usual player checks should apply to them.</p>
+      <nav class="sections" aria-label="On this page">
+        <a href="#staff-tools"><span aria-hidden="true">01</span>Staff access</a>
+        <a href="#commands"><span aria-hidden="true">02</span>Commands</a>
+        <a href="#permissions"><span aria-hidden="true">03</span>Permissions</a>
+      </nav>
+    </div>
+
+    <article id="staff-tools">
+      <div>
+        <h2>Separate staff access from bypass</h2>
+        <p>Everyone can run <code>/cg</code> and <code>/cg about</code>. Give moderators <code>chatguard.staff</code> to test rules, review incidents, manage strikes and reload settings. They still experience ordinary chat checks.</p>
+        <p>Use <code>chatguard.bypass</code> only for players who should skip chat filters, caps, signs, cooldowns and new verification checks. Existing mutes and username rules still apply.</p>
+        <p>Operators have both permissions. Assign them separately with a permissions plugin such as PermissionsEx.</p>
+        <a href="#permissions">Compare permissions →</a>
+      </div>
+      <figure>
+        <img src="../assets/walkthrough/access.png" alt="A regular player tries /cg test spam and sees a permission warning." width="1856" height="632" loading="lazy">
+        <table class="cases" aria-label="What each permission allows a non-operator to do">
+          <thead><tr><th scope="col">Granted</th> <th scope="col">Test rules</th> <th scope="col">See history</th> <th scope="col">Skip chat filter</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Neither</th> <td class="no">No</td> <td class="no">No</td> <td class="no">No</td></tr>
+            <tr><th scope="row">Staff only</th> <td class="yes">Yes</td> <td class="yes">Yes</td> <td class="no">No</td></tr>
+            <tr><th scope="row">Bypass only</th> <td class="no">No</td> <td class="no">No</td> <td class="yes">Yes</td></tr>
+            <tr><th scope="row">Both</th> <td class="yes">Yes</td> <td class="yes">Yes</td> <td class="yes">Yes</td></tr>
+          </tbody>
+        </table>
+        <figcaption>The table assumes a non-operator with only the listed grants. A moderator can test a rule privately without bypassing it in live chat.</figcaption>
+      </figure>
+    </article>
+
+    <article id="commands" class="access">
+      <div>
+        <div class="title-row">
+          <h2>Commands</h2>
+          <button type="button" id="examples" aria-controls="command-list" hidden>Show examples</button>
+        </div>
+        <p>Use <code>/cg</code> or <code>/chatguard</code>. Operators and the server console can run every command.</p>
+        <table id="command-list" aria-label="Commands and required access">
+          <thead>
+            <tr><th scope="col">Command</th><th scope="col">What it does</th><th scope="col">Access</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row"><code>/cg</code></th>
+              <td>List available commands.</td>
+              <td>Everyone</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>/cg about</code></th>
+              <td>Show version and credits.</td>
+              <td>Everyone</td>
+            </tr>
+            <tr>
+              <th scope="row"><code>/cg test <span data-example="spam">&lt;message&gt;</span></code></th>
+              <td>Test a filter privately.</td>
+              <td><a href="#staff">Staff</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>/cg history <span data-example="Alex 2">&lt;player&gt; [page]</span></code></th>
+              <td>Review saved incidents.</td>
+              <td><a href="#staff">Staff</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>/cg strike <span data-example="Alex">&lt;player&gt;</span></code></th>
+              <td>Check a strike tier.</td>
+              <td><a href="#staff">Staff</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>/cg strike <span data-example="Alex 2">&lt;player&gt; &lt;0–5&gt;</span></code></th>
+              <td>Set a strike tier.</td>
+              <td><a href="#staff">Staff</a></td>
+            </tr>
+            <tr>
+              <th scope="row"><code>/cg reload</code></th>
+              <td>Validate and reload settings.</td>
+              <td><a href="#staff">Staff</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="note">History requires <a href="history.html#history"><code>history.enabled</code></a>. Omit the page number to see the newest records. Strike commands work for known players, including those offline.</p>
+      </div>
+
+      <div>
+        <h2 id="permissions">Permissions</h2>
+        <p>Operators have staff and bypass access by default. Give moderators only the permissions they need.</p>
+        <dl>
+          <dt id="staff"><code>chatguard.staff</code></dt>
+          <dd>Grants all staff commands, verification alerts and webhook failure notices. Normal player checks still apply.</dd>
+          <dt id="bypass"><code>chatguard.bypass</code></dt>
+          <dd>Skips chat filters, caps, signs, cooldowns and new verification checks. Username rules and existing Essentials mutes still apply.</dd>
+          <dt id="all-permissions"><code>chatguard.*</code></dt>
+          <dd>Grants both staff and bypass access.</dd>
+        </dl>
+      </div>
+    </article>
+  </main>
+  <footer class="wrap">
+    <nav aria-label="Guide order">
+      <a rel="prev" href="answers.html"><span>← Previous</span>Answering a CAPTCHA</a>
+      <a rel="next" href="history.html"><span>Next →</span>History and logs</a>
+    </nav>
+  </footer>
+</body>
+</html>

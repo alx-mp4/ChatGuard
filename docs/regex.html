@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Match a specific pattern, then allow one exception without letting the rest of the message through unchecked.">
+  <title>Regex and exceptions · ChatGuard</title>
+  <link rel="icon" href="../assets/ChatGuard-Icon.png">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide-index.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="../assets/ChatGuard-Icon.png" alt="">ChatGuard
+        <img class="version" src="../assets/ChatGuard-Version.svg" alt="Current version" width="104" height="52">
+      </a>
+      <a class="directory-link" href="index.html">All features</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="lead">
+      <h1>Regex and exceptions</h1>
+      <p>Match a specific pattern, then allow one exception without letting the rest of the message through unchecked.</p>
+      <nav class="sections" aria-label="On this page">
+        <a href="#regex"><span aria-hidden="true">01</span>Patterns</a>
+        <a href="#exceptions"><span aria-hidden="true">02</span>Exceptions</a>
+      </nav>
+    </div>
+
+    <article id="regex">
+      <div>
+        <h2>Require a numbered code</h2>
+        <p>Use a plain term for a single code. Choose a Java regular expression when the number can vary. Under <code>filter.rules.blacklist</code> in <strong>config.yml</strong>, edit the existing regex list. Single quotes preserve backslashes.</p>
+        <pre><code>regex: ['\bpromo\d+\b']</code></pre>
+        <p><code>\d+</code> requires at least one digit. The two <code>\b</code> boundaries keep the code separate from surrounding letters. Capitalization makes no difference.</p>
+        <p>Run <code>/cg reload</code>, then <code>/cg test promo42</code>. The first matching expression in the list wins. Staff can also see the expression behind a labeled rule.</p>
+      </div>
+      <figure>
+        <img src="../assets/walkthrough/regex.png" alt="The private test identifies promo42 and the matching regular expression." width="1856" height="632" loading="lazy">
+        <table class="cases" aria-label="Matches for the numbered promo rule">
+          <thead><tr><th scope="col">Message</th> <th scope="col">Match</th> <th scope="col">Reason</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>promo42</code></th> <td class="yes">Yes</td> <td>Digits follow the word</td></tr>
+            <tr><th scope="row"><code>PROMO99!</code></th> <td class="yes">Yes</td> <td>Punctuation ends the code</td></tr>
+            <tr><th scope="row"><code>promo</code></th> <td class="no">No</td> <td>Missing digits</td></tr>
+            <tr><th scope="row"><code>mypromo42</code></th> <td class="no">No</td> <td>No word boundary at the start</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Most servers can use smart matching for scattered punctuation or repeated letters. Use regex when you need to specify exactly which characters may vary.</figcaption>
+      </figure>
+    </article>
+
+    <article id="exceptions">
+      <div>
+        <h2>Allow one approved code</h2>
+        <p>Keep the numbered promo rule. If one code is legitimate, add it to <code>filter.rules.whitelist</code>. That keeps the original pattern in one place.</p>
+        <pre><code>terms: ["promo42"]</code></pre>
+        <p>Run <code>/cg reload</code> and <code>/cg test promo42</code>. The private result should read <strong>No matching rule.</strong> Then test <code>/cg test promo42 promo99</code> to confirm that the second code still matches.</p>
+        <p>ChatGuard leaves the original message intact. It removes the exception only from the copy it checks.</p>
+      </div>
+      <figure>
+        <img src="../assets/walkthrough/rules.png" alt="The same test returns no matching rule after promo42 is allowed." width="1856" height="632" loading="lazy">
+        <table class="cases" aria-label="Effect of allowing promo42 while the promo regex stays active">
+          <thead><tr><th scope="col">Message</th> <th scope="col">Before</th> <th scope="col">After</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>promo42</code></th> <td class="flag">Blocked</td> <td class="pass">Allowed</td></tr>
+            <tr><th scope="row"><code>promo99</code></th> <td class="flag">Blocked</td> <td class="flag">Blocked</td></tr>
+            <tr><th scope="row"><code>promo42 promo99</code></th> <td class="flag">Blocked</td> <td class="flag">Blocked</td></tr>
+          </tbody>
+        </table>
+        <figcaption>The CAPTCHA whitelist is separate. A filter exception can still count toward repeated-message verification.</figcaption>
+      </figure>
+    </article>
+  </main>
+  <footer class="wrap">
+    <nav aria-label="Guide order">
+      <a rel="prev" href="smart-matching.html"><span>← Previous</span>Smart matching</a>
+      <a rel="next" href="signs.html"><span>Next →</span>Signs</a>
+    </nav>
+  </footer>
+</body>
+</html>

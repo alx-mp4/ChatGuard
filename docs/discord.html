@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Send selected events to a private staff channel. Read a chat alert, a blocked sign, a rejected login and a verification request.">
+  <title>Staff alerts · ChatGuard</title>
+  <link rel="icon" href="../assets/ChatGuard-Icon.png">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide-index.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="../assets/ChatGuard-Icon.png" alt="">ChatGuard
+        <img class="version" src="../assets/ChatGuard-Version.svg" alt="Current version" width="104" height="52">
+      </a>
+      <a class="directory-link" href="index.html">All features</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="lead">
+      <h1>Staff alerts</h1>
+      <p>Send selected events to a private staff channel. Read a chat alert, a blocked sign, a rejected login and a verification request.</p>
+      <nav class="sections" aria-label="On this page">
+        <a href="#discord-alerts"><span aria-hidden="true">01</span>Chat</a>
+        <a href="#sign-alerts"><span aria-hidden="true">02</span>Signs</a>
+        <a href="#name-alerts"><span aria-hidden="true">03</span>Usernames</a>
+        <a href="#captcha-alerts"><span aria-hidden="true">04</span>Verification</a>
+      </nav>
+    </div>
+
+    <article id="discord-alerts">
+      <div>
+        <h2>Send a chat alert</h2>
+        <p>Discord alerts start disabled. Use a <strong>staff-only channel</strong> with no player access. Embeds may contain personal information, including IP addresses.</p>
+        <ol>
+          <li>In <strong>discord.yml</strong>, set <code>webhook-url</code> to the channel’s HTTPS webhook URL. Keep it private.</li>
+          <li>Review the <a href="privacy.html#discord-settings">data and privacy settings</a>. Set <code>embed-log.type.chat</code> to <code>true</code> and run <code>/cg reload</code>.</li>
+          <li>Have a player without bypass send a blocked word. The private test command never sends alerts.</li>
+        </ol>
+        <p>Choose <a href="privacy.html#timestamps">UTC or local time</a> for staff reviewing the same incident.</p>
+        <a href="delivery.html#webhook-delivery">Recover from an invalid webhook →</a>
+      </div>
+      <figure class="discord">
+        <img src="../assets/discord/chat.png" alt="A quoted message with spam underlined, a strike change, a 30-minute mute and separate spoilers." width="1040" height="600" loading="lazy">
+        <figcaption>The mute appears only when applied. With history enabled, the footer ID matches the record in /cg history.</figcaption>
+      </figure>
+    </article>
+
+    <article id="sign-alerts">
+      <div>
+        <h2>Recognize a sign alert</h2>
+        <p>Enable <code>embed-log.type.sign</code> to see rejected edits. The quote combines all four lines. Staff can read the attempted text and see the strike change without opening the trigger.</p>
+        <p>The sender defaults to <strong>ChatGuard</strong>. Each event keeps a distinct avatar, color and title. The small player avatar identifies the author of the sign.</p>
+        <p>To give sign alerts their own sender name, change <code>customize.type.sign.webhook.name</code> in <strong>discord.yml</strong> and run <code>/cg reload</code>.</p>
+      </div>
+      <figure class="discord">
+        <img src="../assets/discord/sign.png" alt="A sign alert shows the rejected text and the change in strike tier." width="1040" height="600" loading="lazy">
+        <figcaption>Changing a sender name affects future posts. Each event can still use a custom name and icon.</figcaption>
+      </figure>
+    </article>
+
+    <article id="name-alerts">
+      <div>
+        <h2>Review a rejected login</h2>
+        <p>Enable <code>embed-log.type.name</code> for rejected names. The name stays visible. A missing IP shows as <em>Unavailable</em>. In offline mode, CB1060 can supply an incomplete IPv6 address, which ChatGuard omits.</p>
+        <p>With <code>embed-log.optional.censor</code> on, the trigger and IP use separate spoilers. Staff can reveal each one. Review the visible text and close both before sharing a screenshot.</p>
+        <p>New configurations include addresses. To omit the IP field entirely, set <code>embed-log.optional.data.ip-address</code> to <code>false</code>.</p>
+      </div>
+      <figure class="discord">
+        <img src="../assets/discord/name.png" alt="The name alert identifies Alex and the matching method. The trigger and IP are concealed." width="1040" height="600" loading="lazy">
+        <table class="cases" aria-label="What happens to an available IP address in a name alert">
+          <thead><tr><th scope="col">IP field</th> <th scope="col">Censor</th> <th scope="col">Display</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">On</th> <td>On</td> <td>Behind a spoiler</td></tr>
+            <tr><th scope="row">On</th> <td>Off</td> <td>Visible in the alert</td></tr>
+            <tr><th scope="row">Off</th> <td>Either</td> <td>IP field omitted</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Spoilers hide values on screen. Discord still receives the underlying data.</figcaption>
+      </figure>
+    </article>
+
+    <article id="captcha-alerts">
+      <div>
+        <h2>Report repeated messages</h2>
+        <p>Enable <code>embed-log.type.captcha</code> to send the repeated message and the number of repetitions to staff when verification begins.</p>
+        <p>The answer stays out of Discord by default. Keep <code>embed-log.optional.data.captcha-code</code> set to <code>false</code> to preserve that behavior.</p>
+        <p>Delivery runs in the background. ChatGuard retries selected HTTP errors up to twice by default. Check the server log for failed deliveries.</p>
+        <a href="delivery.html#webhook-delivery">Delivery and retries →</a>
+      </div>
+      <figure class="discord">
+        <img src="../assets/discord/captcha.png" alt="A verification alert shows Anyone selling iron? and five repetitions without the code." width="1040" height="600" loading="lazy">
+        <figcaption>The Discord alert works independently of the in-game staff notification.</figcaption>
+      </figure>
+    </article>
+  </main>
+  <footer class="wrap">
+    <nav aria-label="Guide order">
+      <a rel="prev" href="messages.html"><span>← Previous</span>Messages and languages</a>
+      <a rel="next" href="privacy.html"><span>Next →</span>Privacy and timestamps</a>
+    </nav>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,84 @@
+# Keep trailing spaces inside the quotes. A blank marker hides the arrow.
+# &7 for general text, &f for details, &9 for separators and &b for codes and durations.
+# &0 through &f are Minecraft Beta colors. Named values are inserted as literal text.
+marker: "&9» "
+prefix: "%marker%&7ChatGuard: "
+
+captcha:
+  triggered: "%prefix%&7Captcha verification triggered."
+  active: "%prefix%&7You have an active captcha verification."
+  passed: "%prefix%&7Captcha verification passed."
+  incorrect: "%prefix%&7Incorrect captcha code."
+  alert: "%prefix%&f%player% &7triggered captcha verification."
+  preparing: "%prefix%&7Preparing your CAPTCHA map..."
+  preparing-again: "%prefix%&7Your map is being prepared."
+  map: "%marker%&7Type only the code from the map in chat. &fCase-sensitive!"
+  text: "%marker%&7Type only &b%code% &7in chat. &fCase-sensitive!"
+  long-text: "%marker%&7Type only this code in chat. &fCase-sensitive!"
+  long-code: "&b%code%"
+  map-header: "TYPE IN CHAT"
+  map-footer: "Case-sensitive"
+
+filter:
+  chat: "%marker%&7Message cancelled due to bad words."
+  sign: "%marker%&7Sign censored due to bad words."
+  name: "%marker%&7Name contains bad words."
+  broadcast: "%prefix%&f%player% &7muted for &b%duration% &7due to bad words."
+  expires: "%marker%&7Expires in &b%time%"
+  muted: "%marker%&7You are muted."
+
+spam:
+  chat: "%marker%&7Please wait &b%time% &7sec. before sending another message."
+  command: "%marker%&7Please wait &b%time% &7sec. before running another command."
+
+caps:
+  warning: "%marker%&7Please use fewer capital letters."
+
+discord:
+  disabled: "%prefix%&7Discord alerts off. &fCheck discord.yml."
+
+help:
+  title: "%marker%&7ChatGuard &9commands:"
+  help: "%marker%&7/cg &9- &fDisplays this content."
+  about: "%marker%&7/cg about &9- &fAbout ChatGuard."
+  staff: "%marker%&7ChatGuard &9staff commands:"
+  reload: "%marker%&7/cg reload &9- &fReload ChatGuard config."
+  view: "%marker%&7/cg strike <username> &9- &fView strike of player."
+  set: "%marker%&7/cg strike <username> [0-5] &9- &fSet strike of player."
+  test: "%marker%&7/cg test <message> &9- &fTest filter rules privately."
+  history: "%marker%&7/cg history <username> [page] &9- &fView moderation history."
+
+about:
+  title: "%marker%&7%name% &9v%version%"
+  description: "%marker%&7Description: &f%description%"
+  website: "%marker%&7Website: &f%website%"
+  authors: "%marker%&7Author(s): &f%authors%"
+  contributors: "%marker%&7Contributor(s): &fmoderator_man"
+
+command:
+  denied: "%prefix%&7You don't have permission to do that."
+  reloaded: "%prefix%&7Configurations reloaded."
+  failed: "%prefix%&7Reload failed. Previous settings retained. &fSee the server log."
+
+strike:
+  usage: "%marker%&7Usage: &f/cg strike <username> [0-5]"
+  missing: "%prefix%&7Player &f%player% &7not found."
+  view: "%prefix%&f%player% &7is on strike &b%tier%&7."
+  input: "%prefix%&7Invalid input. Enter a number from &b0 &7to &b%max%&7."
+  range: "%prefix%&7Invalid range. Choose from &b0 &7to &b%max%&7."
+  changed: "%prefix%&f%player% &7strike set from &b%previous% &7to &b%tier%&7."
+
+test:
+  usage: "%marker%&7Usage: &f/cg test <message>"
+  clean: "%prefix%&7No matching rule."
+  matched: "%prefix%&7Matched &9%method% - &f%match%"
+  rule: "%marker%&7Rule: &f%rule%"
+  expression: "%marker%&7Regex: &f%expression%"
+
+history:
+  usage: "%marker%&7Usage: &f/cg history <username> [page]"
+  disabled: "%prefix%&7History is disabled."
+  empty: "%prefix%&7No history for &f%player%&7."
+  title: "%marker%&f%player% &7- History &b%page%/%pages%"
+  entry: "%marker%&f#%id% &7%time% &9%type% &7%summary%"
+  content: "%marker%&7Content: &f%content%"

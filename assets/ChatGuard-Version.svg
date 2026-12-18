@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="144" height="72" viewBox="-4 -1 152 76">
+  <title>ChatGuard v7.0.0</title>
+  <defs>
+    <linearGradient id="gold" x2="0.22" y2="1">
+      <stop offset="0" stop-color="#ffe8a6"/>
+      <stop offset=".62" stop-color="#ffce71"/>
+      <stop offset="1" stop-color="#f6ad4d"/>
+    </linearGradient>
+    <path id="paper" d="M10 15h15v-2h10v2h9v-1h27v2h9v-2h17v-2h11v2h20v3h7v7h-3v6h4v11h-3v5h2v5h-7v5h-17v2h-9v-2H84v-2h-6v2H60v2H47v-2H31v-1h-9v3H10v-4H7v-9h3v-6H6V29h3v-5H7v-6h3Z"/>
+  </defs>
+  <style>
+    .tag { transform-origin: center; transform: rotate(-7deg) }
+    @media (prefers-reduced-motion: no-preference) {
+      /* Offset the vertical motion by a quarter turn so the tag never stops moving. */
+      .tag {
+        animation: sway 1.6s infinite, bob 1.6s -.4s infinite;
+        animation-timing-function: cubic-bezier(.37, 0, .63, 1);
+      }
+      @keyframes sway {
+        0%, 100% { transform: rotate(-9.7deg) }
+        50% { transform: rotate(-4.3deg) }
+      }
+      @keyframes bob {
+        0%, 100% { translate: 0 1.4px }
+        50% { translate: 0 -1.4px }
+      }
+    }
+    #still:target { animation: none }
+  </style>
+  <g class="tag" id="still">
+    <use href="#paper" y="5" fill="#060e21" opacity=".38"/>
+    <use href="#paper" y="3" fill="#ac632d"/>
+    <use href="#paper" fill="url(#gold)"/>
+    <path fill="#fff3c8" d="M10 15h15v-2h10v2h-8v2H10zm34-1h26v2H44zm36 0h17v-2h11v2h-9v2H80zm41 0h7v3h7v2h-9v-3h-5zM7 18h3v5H7zm-1 11h3v9H6z"/>
+    <path fill="#db883b" d="M9 49h4v3H9zm7-5h3v2h-3zm102 6h6v2h-6zm9-20h3v4h-3zM31 53h14v2H31zm60-38h3v3h-3zm22 4h6v2h-6zm12 28h3v-3h3v-2h4v9h-7v5h-10v-3h4v-3h3z" opacity=".7"/>
+    <path fill="#fff0b0" d="M120 51h3v-3h3v-3h3v-3h3v-2h1v9h-6v5h-10v-1h3z"/>
+    <path fill="#ffe59e" d="M16 21h7v3h-7zm43 29h5v2h-5zm47-2h4v2h-4z"/>
+    <text x="71" y="44" text-anchor="middle" textLength="94" lengthAdjust="spacingAndGlyphs" fill="#17243d" stroke="#17243d" stroke-width=".7" font-family="Consolas, 'DejaVu Sans Mono', monospace" font-size="27" font-weight="bold">v7.0.0</text>
+  </g>
+</svg>

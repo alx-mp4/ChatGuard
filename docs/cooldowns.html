@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Slow down rapid messages and commands independently. Use a short delay for bursts and verification for repeated text.">
+  <title>Cooldowns · ChatGuard</title>
+  <link rel="icon" href="../assets/ChatGuard-Icon.png">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide-index.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="../assets/ChatGuard-Icon.png" alt="">ChatGuard
+        <img class="version" src="../assets/ChatGuard-Version.svg" alt="Current version" width="104" height="52">
+      </a>
+      <a class="directory-link" href="index.html">All features</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="lead">
+      <h1>Cooldowns</h1>
+      <p>Slow down rapid messages and commands independently. Use a short delay for bursts and verification for repeated text.</p>
+      <nav class="sections" aria-label="On this page">
+        <a href="#chat-cooldowns"><span aria-hidden="true">01</span>Chat timer</a>
+        <a href="#command-cooldowns"><span aria-hidden="true">02</span>Command timer</a>
+      </nav>
+    </div>
+
+    <article id="chat-cooldowns">
+      <div>
+        <h2>Space out chat messages</h2>
+        <p>At tier 0 the default delay is <strong>one second</strong>. Alex sends a message at 0.00 seconds. An early retry shows the remaining time without restarting the clock.</p>
+        <p>Use <code>spam-prevention.cooldown-ms.chat</code> to set the delay in milliseconds for each tier. Set a tier to <code>0</code> for no delay. Disable <code>spam-prevention.warn-player</code> to hide the countdown or <code>spam-prevention.enabled.chat</code> to turn off the chat timer.</p>
+        <p>A message that passes the timer starts the wait even if a filter blocks it. The next attempt uses the current strike tier. A quick reconnect keeps the wait.</p>
+        <a href="strikes.html#tiers">Compare all six tiers →</a>
+      </div>
+      <figure>
+        <img src="../assets/walkthrough/chat-time.png" alt="The private warning shows a remaining chat delay of 0.75 seconds." width="1856" height="632" loading="lazy">
+        <table class="cases" aria-label="Chat timer at tier zero, with no violations">
+          <thead><tr><th scope="col">Elapsed time</th> <th scope="col">Chat timer</th> <th scope="col">Wait left</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">0.00 s</th> <td class="pass">First message passes</td> <td>1.00 s</td></tr>
+            <tr><th scope="row">0.25 s</th> <td class="flag">Too soon</td> <td>0.75 s</td></tr>
+            <tr><th scope="row">0.90 s</th> <td class="flag">Too soon</td> <td>0.10 s</td></tr>
+            <tr><th scope="row">1.00 s</th> <td class="pass">Next message passes</td> <td>1.00 s</td></tr>
+          </tbody>
+        </table>
+        <figcaption>The times are measured from Alex’s first message. At 1.00 seconds the message can continue to the remaining chat checks.</figcaption>
+      </figure>
+    </article>
+
+    <article id="command-cooldowns">
+      <div>
+        <h2>Exempt a command without disabling the timer</h2>
+        <p>All commands share a separate timer. After <code>/home</code>, another command can be delayed while regular chat stays available. Staff without bypass also use this timer.</p>
+        <p>To keep specific commands available during a wait, edit <code>spam-prevention.rules-whitelist</code> and reload.</p>
+        <pre><code>command: ["spawn", "cg", "chatguard"]</code></pre>
+        <p>Use names without the slash. Add each alias separately. Arguments and capitalization make no difference. An exemption skips the timer but grants no extra permissions.</p>
+      </div>
+      <figure>
+        <img src="../assets/walkthrough/command-time.png" alt="The server asks Alex to wait before using another command." width="1856" height="632" loading="lazy">
+        <table class="cases" aria-label="Results during a command cooldown">
+          <thead><tr><th scope="col">Command</th> <th scope="col">No exemptions</th> <th scope="col">With this list</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>/spawn</code></th> <td class="flag">Wait</td> <td class="pass">Pass</td></tr>
+            <tr><th scope="row"><code>/CG about</code></th> <td class="flag">Wait</td> <td class="pass">Pass</td></tr>
+            <tr><th scope="row"><code>/chatguard</code></th> <td class="flag">Wait</td> <td class="pass">Pass</td></tr>
+            <tr><th scope="row"><code>/home</code></th> <td class="flag">Wait</td> <td class="flag">Wait</td></tr>
+          </tbody>
+        </table>
+        <figcaption>Each example starts during an active command cooldown. Configure <code>spam-prevention.cooldown-ms.command</code> or disable <code>spam-prevention.enabled.command</code> to change it for everyone.</figcaption>
+      </figure>
+    </article>
+  </main>
+  <footer class="wrap">
+    <nav aria-label="Guide order">
+      <a rel="prev" href="usernames.html"><span>← Previous</span>Usernames</a>
+      <a rel="next" href="caps.html"><span>Next →</span>Capital letters</a>
+    </nav>
+  </footer>
+</body>
+</html>

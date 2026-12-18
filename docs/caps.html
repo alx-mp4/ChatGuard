@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discourage shouting while letting players use short greetings and abbreviations.">
+  <title>Capital letters · ChatGuard</title>
+  <link rel="icon" href="../assets/ChatGuard-Icon.png">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide-index.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="../assets/ChatGuard-Icon.png" alt="">ChatGuard
+        <img class="version" src="../assets/ChatGuard-Version.svg" alt="Current version" width="104" height="52">
+      </a>
+      <a class="directory-link" href="index.html">All features</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="lead">
+      <h1>Capital letters</h1>
+      <p>Discourage shouting while letting players use short greetings and abbreviations.</p>
+    </div>
+
+    <article id="caps">
+      <div>
+        <h2>Choose how much uppercase to allow</h2>
+        <p>Caps prevention is off by default. Set <code>caps-prevention.enabled</code> to <code>true</code> and reload. The check requires at least <strong>6 letters</strong> and blocks messages at or above <strong>80%</strong> uppercase by default.</p>
+        <p>Keep <code>uppercase-percent: 80</code> to catch mostly uppercase messages. Choose <code>100</code> to block only fully uppercase messages. The <code>minimum-letters</code> setting keeps short replies like <code>GG!</code> out of both checks.</p>
+        <p>Only letters with an uppercase or lowercase form count. Spaces, numbers and punctuation have no effect.</p>
+        <a href="reference.html#ref-capital-letters">Caps settings and bypass rules →</a>
+      </div>
+      <figure>
+        <img src="../assets/walkthrough/caps.png" alt="Alex types NEED IRON and receives a private warning about capital letters." width="1856" height="632" loading="lazy">
+        <div class="caps-meter">
+          <span>8 of 8 uppercase</span>
+          <span>80% threshold</span>
+          <strong>100%</strong>
+        </div>
+        <table class="cases" aria-label="Caps prevention at two thresholds with a six-letter minimum">
+          <thead><tr><th scope="col">Message</th> <th scope="col">Uppercase</th> <th scope="col">80%</th> <th scope="col">100%</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>NEED IRON</code></th> <td>8 of 8</td> <td class="flag">Block</td> <td class="flag">Block</td></tr>
+            <tr><th scope="row"><code>HELLO THEre!</code></th> <td>8 of 10</td> <td class="flag">Block</td> <td class="pass">Pass</td></tr>
+            <tr><th scope="row"><code>Need iron?</code></th> <td>1 of 8</td> <td class="pass">Pass</td> <td class="pass">Pass</td></tr>
+            <tr><th scope="row"><code>GG!</code></th> <td>2 of 2</td> <td class="pass">Pass</td> <td class="pass">Pass</td></tr>
+          </tbody>
+        </table>
+        <figcaption>A caps warning alone adds no strike or mute. A blacklisted word can still trigger the normal filter first.</figcaption>
+      </figure>
+    </article>
+  </main>
+  <footer class="wrap">
+    <nav aria-label="Guide order">
+      <a rel="prev" href="cooldowns.html"><span>← Previous</span>Cooldowns</a>
+      <a rel="next" href="strikes.html"><span>Next →</span>Strikes and decay</a>
+    </nav>
+  </footer>
+</body>
+</html>

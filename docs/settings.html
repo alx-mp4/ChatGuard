@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Find the right file for each change, reload safely and choose which sounds and update checks to keep.">
+  <title>Server settings · ChatGuard</title>
+  <link rel="icon" href="../assets/ChatGuard-Icon.png">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="guide-index.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html">
+        <img src="../assets/ChatGuard-Icon.png" alt="">ChatGuard
+        <img class="version" src="../assets/ChatGuard-Version.svg" alt="Current version" width="104" height="52">
+      </a>
+      <a class="directory-link" href="index.html">All features</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="lead">
+      <h1>Server settings</h1>
+      <p>Find the right file for each change, reload safely and choose which sounds and update checks to keep.</p>
+      <nav class="sections" aria-label="On this page">
+        <a href="#configuration"><span aria-hidden="true">01</span>Configuration files</a>
+        <a href="#server-options"><span aria-hidden="true">02</span>Sounds and updates</a>
+      </nav>
+    </div>
+
+    <article id="configuration">
+      <div>
+        <h2>Find a setting</h2>
+        <p>Edit the files in <code>plugins/ChatGuard/config/</code> on your server. A dot in the guide represents another level of indentation in YAML.</p>
+        <p>Run <code>/cg reload</code> after saving. On validation failure, the last working settings stay active. Check the log for details. If a data save is in progress, retry shortly.</p>
+        <a href="reference.html">Full configuration reference →</a>
+      </div>
+      <table aria-label="Bundled configuration files">
+        <thead><tr><th>Bundled file</th><th>What it controls</th></tr></thead>
+        <tbody>
+          <tr><td><a href="../src/main/resources/config.yml">config.yml</a></td><td>Rules, timers, strikes, verification, history, <a href="#server-options">sounds and updates</a></td></tr>
+          <tr><td><a href="../src/main/resources/messages.yml">messages.yml</a></td><td>Colors, marker, prefix, commands, warnings and map labels</td></tr>
+          <tr><td><a href="../src/main/resources/discord.yml">discord.yml</a></td><td>Notifications, icons, sensitive fields and retry limits</td></tr>
+        </tbody>
+      </table>
+    </article>
+
+    <article id="server-options">
+      <div>
+        <h2>Sounds and update checks</h2>
+        <p>Edit <code>miscellaneous</code> in <code>config.yml</code>. These are the defaults on a fresh server.</p>
+        <pre><code>miscellaneous:
+  language: default
+  audio-cues: true
+  check-updates: true</code></pre>
+        <a href="messages.html#languages">Change the server language →</a>
+      </div>
+      <div>
+        <h3>Player sounds</h3>
+        <p>Blocked chat and signs play a click. A correct CAPTCHA answer plays a different click from an incorrect one. Set <code>audio-cues: false</code> and run <code>/cg reload</code> to silence them.</p>
+        <h3>At startup</h3>
+        <p>ChatGuard checks GitHub once in the background and logs a newer release if available. It never installs an update. A missing repository or a failed request leaves moderation running.</p>
+        <p>Set <code>check-updates: false</code> before starting the server to skip the check. Reloading does not trigger a new request.</p>
+      </div>
+    </article>
+  </main>
+  <footer class="wrap">
+    <nav aria-label="Guide order">
+      <a rel="prev" href="how-it-works.html"><span>← Previous</span>How it works</a>
+      <a rel="next" href="chat.html"><span>Next →</span>Chat filter</a>
+    </nav>
+  </footer>
+</body>
+</html>

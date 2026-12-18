@@ -1,3 +1,15 @@
-.gradle/
+# Local IDE files
 .idea/
+*.iml
+out/
+
+# Gradle and Java build output
+.gradle/
 build/
+*.class
+*.jar
+
+# These are build inputs, including the two legacy dependencies.
+!/gradle/wrapper/gradle-wrapper.jar
+!/libs/craftbukkit-1060.jar
+!/libs/Essentials.jar
